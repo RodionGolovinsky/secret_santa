@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Тайный Санта — Christmas in Colors">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="20%" r="80%">
+      <stop offset="0%" stop-color="#7a1a2d" stop-opacity="0.45"/>
+      <stop offset="60%" stop-color="#0b1f17" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#040c08"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7e39a"/>
+      <stop offset="45%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#9a7a1f"/>
+    </linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fbf6ea"/>
+      <stop offset="100%" stop-color="#e7dab5"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f5e6a3"/>
+      <stop offset="50%" stop-color="#d4af37"/>
+      <stop offset="100%" stop-color="#a9892c"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <style>
+      .flake { opacity: 0.85; }
+      @keyframes fall { from { transform: translateY(-30px); } to { transform: translateY(460px); } }
+      @keyframes drift { 0% { transform: translateX(0); } 50% { transform: translateX(14px); } 100% { transform: translateX(0); } }
+      @keyframes glowP { 0%,100% { opacity: 0.55; } 50% { opacity: 1; } }
+      @keyframes pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+      .f1 { animation: fall 9s linear infinite, drift 4s ease-in-out infinite; }
+      .f2 { animation: fall 12s linear infinite, drift 5s ease-in-out infinite; animation-delay: -2s; }
+      .f3 { animation: fall 7s linear infinite, drift 3s ease-in-out infinite; animation-delay: -4s; }
+      .f4 { animation: fall 14s linear infinite, drift 6s ease-in-out infinite; animation-delay: -6s; }
+      .halo { animation: glowP 4s ease-in-out infinite; transform-origin: center; }
+      .giftbox { animation: pop 3s ease-in-out infinite; transform-origin: 1020px 230px; }
+      @media (prefers-reduced-motion: reduce) {
+        .f1,.f2,.f3,.f4,.halo,.giftbox { animation: none !important; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="420" fill="url(#bg)"/>
+
+  <!-- soft halo -->
+  <circle class="halo" cx="930" cy="210" r="180" fill="#d4af37" opacity="0.08" filter="url(#glow)"/>
+  <circle class="halo" cx="200" cy="320" r="140" fill="#7a1a2d" opacity="0.18" filter="url(#glow)"/>
+
+  <!-- color palette dots (Christmas in Colors) -->
+  <g transform="translate(70,340)">
+    <circle cx="0"   cy="0" r="10" fill="#DC2626"/>
+    <circle cx="26"  cy="0" r="10" fill="#F97316"/>
+    <circle cx="52"  cy="0" r="10" fill="#FACC15"/>
+    <circle cx="78"  cy="0" r="10" fill="#16A34A"/>
+    <circle cx="104" cy="0" r="10" fill="#38BDF8"/>
+    <circle cx="130" cy="0" r="10" fill="#1D4ED8"/>
+    <circle cx="156" cy="0" r="10" fill="#9333EA"/>
+    <circle cx="182" cy="0" r="10" fill="#EC4899"/>
+    <circle cx="208" cy="0" r="10" fill="#800020"/>
+    <circle cx="234" cy="0" r="10" fill="#795548"/>
+    <circle cx="260" cy="0" r="10" fill="#FFFFFF"/>
+    <circle cx="286" cy="0" r="10" fill="#171717" stroke="#333" stroke-width="1"/>
+    <circle cx="312" cy="0" r="10" fill="url(#gold)"/>
+    <circle cx="338" cy="0" r="10" fill="#C0C0C0"/>
+  </g>
+
+  <!-- snow flakes -->
+  <g>
+    <circle class="flake f1" cx="80"   cy="-10" r="2"   fill="#f4ecd6"/>
+    <circle class="flake f2" cx="200"  cy="-10" r="1.5" fill="#f4ecd6"/>
+    <circle class="flake f3" cx="340"  cy="-10" r="2.5" fill="#f4ecd6"/>
+    <circle class="flake f4" cx="460"  cy="-10" r="1.8" fill="#f4ecd6"/>
+    <circle class="flake f2" cx="580"  cy="-10" r="2.2" fill="#f4ecd6"/>
+    <circle class="flake f1" cx="700"  cy="-10" r="1.6" fill="#f4ecd6"/>
+    <circle class="flake f3" cx="820"  cy="-10" r="2.4" fill="#f4ecd6"/>
+    <circle class="flake f4" cx="1100" cy="-10" r="2"   fill="#f4ecd6"/>
+    <circle class="flake f2" cx="150"  cy="-10" r="1.2" fill="#f4ecd6"/>
+    <circle class="flake f1" cx="1000" cy="-10" r="1.8" fill="#f4ecd6"/>
+    <circle class="flake f3" cx="280"  cy="-10" r="2"   fill="#f4ecd6"/>
+    <circle class="flake f4" cx="900"  cy="-10" r="1.4" fill="#f4ecd6"/>
+    <circle class="flake f2" cx="640"  cy="-10" r="2"   fill="#f4ecd6"/>
+    <circle class="flake f1" cx="420"  cy="-10" r="1.6" fill="#f4ecd6"/>
+  </g>
+
+  <!-- title -->
+  <text x="70" y="220" font-family="Georgia, serif" font-weight="700" font-size="92" fill="url(#cream)">
+    Тайный Санта
+  </text>
+
+  <!-- gift box -->
+  <g class="giftbox">
+    <rect x="950" y="160" width="140" height="140" rx="10" fill="#3b0a14" stroke="#7a1a2d" stroke-width="2"/>
+    <rect x="950" y="223" width="140" height="14" fill="url(#ribbon)"/>
+    <rect x="1013" y="160" width="14" height="140" fill="url(#ribbon)"/>
+    <ellipse cx="1020" cy="156" rx="34" ry="14" fill="url(#ribbon)"/>
+    <ellipse cx="1020" cy="156" rx="12" ry="8" fill="#3b0a14"/>
+  </g>
+
+  <!-- star -->
+  <g transform="translate(1020,80)" class="halo">
+    <path d="M0 -22 L6 -6 L22 -4 L10 6 L14 22 L0 14 L-14 22 L-10 6 L-22 -4 L-6 -6 Z" fill="url(#gold)"/>
+  </g>
+</svg>

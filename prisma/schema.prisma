@@ -1,0 +1,95 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Game {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  description     String   @default("")
+  rules           String   @default("")
+  mode            String   @default("CLASSIC") // CLASSIC | COLORS
+  status          String   @default("REGISTRATION_OPEN") // REGISTRATION_OPEN|REGISTRATION_CLOSED|DRAW_COMPLETED|GIFT_DAY|COMPLETED
+  budget          String?
+  currency        String   @default("RUB")
+  registrationEndsAt DateTime
+  giftDate        DateTime
+  forbidMutualPairs Boolean @default(false)
+  drawLock        Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  participants Participant[]
+  colors       Color[]
+  exclusions   Exclusion[]
+  assignments  Assignment[]
+}
+
+model Participant {
+  id        String   @id @default(cuid())
+  gameId    String
+  name      String
+  wishes    String   @default("")
+  avoid     String   @default("")
+  token     String   @unique
+  viewedAt  DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  game        Game   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  givenAssignment    Assignment? @relation("Santa")
+  receivedAssignment Assignment? @relation("Recipient")
+  exclusionsFrom Exclusion[] @relation("From")
+  exclusionsTo   Exclusion[] @relation("To")
+
+  @@index([gameId])
+}
+
+model Color {
+  id      String  @id @default(cuid())
+  gameId  String
+  name    String
+  hex     String
+  sortOrder Int   @default(0)
+  metallic String? // gold|silver|null
+
+  game        Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  assignments Assignment[]
+
+  @@index([gameId])
+}
+
+model Exclusion {
+  id       String  @id @default(cuid())
+  gameId   String
+  fromId   String
+  toId     String
+
+  game Game        @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  from Participant @relation("From", fields: [fromId], references: [id], onDelete: Cascade)
+  to   Participant @relation("To", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, fromId, toId])
+  @@index([gameId])
+}
+
+model Assignment {
+  id          String  @id @default(cuid())
+  gameId      String
+  santaId     String  @unique
+  recipientId String  @unique
+  colorId     String?
+  createdAt   DateTime @default(now())
+
+  game      Game        @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  santa     Participant @relation("Santa", fields: [santaId], references: [id], onDelete: Cascade)
+  recipient Participant @relation("Recipient", fields: [recipientId], references: [id], onDelete: Cascade)
+  color     Color?      @relation(fields: [colorId], references: [id])
+
+  @@index([gameId])
+}

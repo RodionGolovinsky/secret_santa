@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #0b1f17;
+  --bg-2: #102c21;
+  --accent: #d4af37;
+  --accent-soft: rgba(212, 175, 55, 0.2);
+  --wine: #7a1a2d;
+  --cream: #f4ecd6;
+  --text: #f4ecd6;
+  --text-muted: rgba(244, 236, 214, 0.65);
+}
+
+html, body {
+  background: radial-gradient(1200px 800px at 20% 10%, rgba(122,26,45,0.35), transparent 60%),
+              radial-gradient(1000px 700px at 80% 90%, rgba(212,175,55,0.08), transparent 60%),
+              linear-gradient(180deg, #081a13 0%, #0b1f17 100%);
+  color: var(--text);
+  min-height: 100vh;
+  font-feature-settings: "ss01", "ss02";
+}
+
+body {
+  background-attachment: fixed;
+}
+
+@layer base {
+  h1, h2, h3 { font-family: var(--font-display), Georgia, serif; letter-spacing: -0.01em; }
+  ::selection { background: var(--accent-soft); color: var(--cream); }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-xl bg-white/[0.03] border border-white/[0.08] rounded-2xl;
+    box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.04);
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full font-medium text-forest-900 transition;
+    background-image: linear-gradient(135deg,#f5e6a3 0%,#d4af37 50%,#a9892c 100%);
+    box-shadow: 0 8px 30px rgba(212,175,55,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 40px rgba(212,175,55,0.45); }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-white/15 bg-white/[0.03] text-cream-100 hover:bg-white/[0.08] transition;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full border border-wine-700/60 bg-wine-800/40 text-cream-100 hover:bg-wine-700/60 transition;
+  }
+  .input {
+    @apply w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/10 text-cream-50 placeholder:text-cream-200/40 outline-none focus:border-gold-500/60 focus:bg-white/[0.06] transition;
+  }
+  .label { @apply block text-sm text-cream-200/80 mb-1.5; }
+  .chip { @apply inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs bg-white/5 border border-white/10 text-cream-100; }
+}
+
+.snow-layer { position: fixed; inset: 0; pointer-events: none; z-index: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .snow-layer { display: none; }
+}
