@@ -1,12 +1,11 @@
 <p align="center">
-  <img src=".github/assets/banner.svg" alt="Тайный Санта — Christmas in Colors" width="100%"/>
+  <img src=".github/assets/banner.svg" alt="Тайный Санта" width="100%"/>
 </p>
 
-<h1 align="center">🎄 Тайный Санта <span style="color:#d4af37">·</span> Christmas in Colors</h1>
+<h1 align="center">🎄 Тайный Санта <span style="color:#d4af37"></span></h1>
 
 <p align="center">
-  <b>Эстетичная рождественская жеребьёвка для своих.</b><br/>
-  Full-stack Next.js. Запуск одной командой. Приватные результаты. Без аккаунтов.
+  <b>Рождественская жеребьёвка для друзей и коллег.</b>
 </p>
 
 <p align="center">
@@ -32,22 +31,6 @@
 ## ✨ Что это
 
 Организатор создаёт игру, настраивает правила и сроки, рассылает **одну ссылку**. Друзья регистрируются без аккаунтов. Жеребьёвка даёт каждому имя подопечного — а в режиме **Christmas in Colors** ещё и цвет, которому должен соответствовать подарок.
-
-<p align="center">
-  <img src=".github/assets/palette.svg" alt="14-цветная палитра Christmas in Colors" width="100%"/>
-</p>
-
----
-
-## 🎁 Как это выглядит
-
-Момент раскрытия — закрытая коробка → имя подопечного → цвет подарка → смена акцента интерфейса + конфетти.
-
-<p align="center">
-  <img src=".github/assets/reveal.svg" alt="Анимация раскрытия подарка" width="720"/>
-</p>
-
-> Все анимации учитывают `prefers-reduced-motion`.
 
 ---
 
@@ -247,32 +230,3 @@ your-domain.com {
 Данные живут в volume `sqlite-data`. Бэкап = скопировать `prod.db`.
 
 ---
-
-## 🧊 Жизненный цикл игры
-
-```
-REGISTRATION_OPEN  →  REGISTRATION_CLOSED  →  DRAW_COMPLETED  →  GIFT_DAY  →  COMPLETED
-       ↑                      ↑                      ↑                ↑
-   открыты               дедлайн или            жеребьёвка       день вручения
- анкеты + редакт      закрытие админом          проведена
-```
-
-Все временные ограничения проверяются **на сервере**.
-
----
-
-## 🛡 Безопасность
-
-- Admin-cookie — httpOnly, HMAC-подпись, 12h TTL, `Secure` в production
-- `ADMIN_PASSWORD` сравнивается `timingSafeEqual`
-- Токены участников — `crypto.randomBytes(24)` → base64url
-- Rate-limit (token bucket в памяти) на создание игры, join, admin login
-- `X-Robots-Tag: noindex, nofollow` в хедерах + `/robots.txt` Disallow
-- Результаты жеребьёвки загружаются **только** на серверной странице конкретного токена
-- Никаких результатов в метаданных, OpenGraph или публичных API
-
----
-
-<p align="center">
-  <sub>Сделано с 🍷 и 🌲. Приятных праздников.</sub>
-</p>
